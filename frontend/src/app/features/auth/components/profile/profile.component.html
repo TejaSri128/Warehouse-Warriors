@@ -1,0 +1,17 @@
+<section class="profile-shell">
+  <div class="profile-card" *ngIf="profile; else errorTpl">
+    <h1>My Profile</h1>
+    <p><strong>Name:</strong> {{ profile.firstName }} {{ profile.lastName }}</p>
+    <p><strong>Email:</strong> {{ profile.email }}</p>
+    <p><strong>Role:</strong> {{ profile.role }}</p>
+
+    <button type="button" (click)="logout()">Logout</button>
+  </div>
+
+  <ng-template #errorTpl>
+    <div class="profile-card error-block">
+      <p>{{ errorMessage || 'No profile found.' }}</p>
+      <button type="button" (click)="logout()">Go to Login</button>
+    </div>
+  </ng-template>
+</section>

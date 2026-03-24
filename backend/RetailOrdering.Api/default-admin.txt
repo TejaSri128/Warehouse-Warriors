@@ -1,0 +1,7 @@
+# Default admin login used by the system.
+# Admin cannot register through public registration endpoint.
+Email: admin@retail.local
+Password: Admin@12345
+FirstName: System
+LastName: Admin
+Role: Admin

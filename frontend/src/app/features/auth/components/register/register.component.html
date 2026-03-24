@@ -1,0 +1,30 @@
+<section class="auth-shell">
+  <div class="auth-card">
+    <h1>Create Account</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label for="firstName">First Name</label>
+      <input id="firstName" type="text" formControlName="firstName" />
+      <small *ngIf="form.controls.firstName.touched && form.controls.firstName.invalid">First name is required.</small>
+
+      <label for="lastName">Last Name</label>
+      <input id="lastName" type="text" formControlName="lastName" />
+      <small *ngIf="form.controls.lastName.touched && form.controls.lastName.invalid">Last name is required.</small>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      <small *ngIf="form.controls.email.touched && form.controls.email.invalid">Enter a valid email address.</small>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" />
+      <small *ngIf="form.controls.password.touched && form.controls.password.invalid">Password must be at least 8 characters.</small>
+
+      <small *ngIf="form.invalid && form.touched">Please fill all required fields correctly before submitting.</small>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <button type="submit" [disabled]="isSubmitting">{{ isSubmitting ? 'Creating...' : 'Register' }}</button>
+    </form>
+
+    <a routerLink="/auth/login">Already have an account? Sign In</a>
+  </div>
+</section>

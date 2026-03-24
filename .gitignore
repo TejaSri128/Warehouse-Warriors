@@ -1,0 +1,13 @@
+# .NET
+**/bin/
+**/obj/
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE
+.vscode/
+*.user
+*.suo
